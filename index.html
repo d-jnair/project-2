@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Project 2 Report</title>
+    <style>
+      :root {
+        --color-neutral-95: hsl(220 10% 95%);
+        --color-neutral-90: hsl(220 10% 90%);
+        --color-neutral-80: hsl(220 10% 80%);
+        --color-neutral-70: hsl(220 10% 70%);
+        --color-neutral-60: hsl(220 10% 60%);
+        --color-neutral-50: hsl(220 10% 50%);
+        --color-neutral-40: hsl(220 10% 40%);
+        --color-neutral-30: hsl(220 10% 30%);
+        --color-neutral-20: hsl(220 10% 20%);
+        --color-neutral-10: hsl(220 10% 10%);
+      }
+
+      html {
+        font: 100%/1.5 system-ui;
+        counter-reset: figure;
+        background: var(--color-neutral-95);
+        max-width: min(75vw, 80em);
+        margin: 0 auto;
+      }
+
+      /* Headings */
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        line-height: 1.1;
+        font-weight: 600;
+        text-wrap: balance;
+      }
+
+      h1,
+      h2 {
+        border-bottom: 1px solid var(--color-neutral-80);
+        padding-bottom: 0.2em;
+      }
+
+      h1 {
+        margin-block: 1em 0.5rem;
+        font-size: clamp(2.5em, 150% + 2vh + 2vw, 10vmin);
+        font-weight: 800;
+
+        small {
+          display: block;
+          width: fit-content;
+          padding: 0.2em 0.5em;
+          margin-inline: auto;
+          color: white;
+          background: var(--color-neutral-40);
+          font-size: 40%;
+          text-transform: uppercase;
+          white-space: nowrap;
+        }
+      }
+
+      h2 {
+        font-size: 180%;
+        color: var(--color-neutral-30);
+      }
+
+      h3 {
+        font-size: 130%;
+      }
+
+      /* Lists */
+
+      ul,
+      ol {
+        padding-inline-start: 2em;
+      }
+
+      li {
+        &::marker {
+          color: var(--color-neutral-40);
+        }
+
+        + li {
+          margin-top: 0.2em;
+        }
+      }
+
+      /* Sectioning elements */
+
+      header {
+        padding-block: 1em;
+        text-align: center;
+      }
+
+      main {
+        background: white;
+        color: var(--color-neutral-20);
+        border-radius: 1rem;
+        padding: 0.1rem 2rem;
+      }
+
+      /* Figures */
+
+      figure {
+        margin: 1em 0;
+        padding: 0.5rem;
+        margin-inline: -0.5em;
+        border: 1px solid var(--color-neutral-80);
+        box-shadow: 0 0.1em 0.2em var(--color-neutral-95);
+        text-align: center;
+        background: white;
+
+        > figcaption {
+          font: 500 75% var(--font-sans);
+          background: var(--color-neutral-95);
+          padding: 0.5rem;
+          margin: -0.5rem;
+          margin-top: 0.5rem;
+          counter-increment: figure;
+          text-align: left;
+
+          &::before {
+            content: 'Figure ' counter(figure) ': ';
+            font-weight: bold;
+            color: var(--color-neutral-40);
+          }
+
+          a:not(:hover, :focus, :active) {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: color-mix(
+              in lab,
+              currentColor,
+              transparent 70%
+            );
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <small>Project 2</small>
+        Persuasive or Deceptive Visualization?
+      </h1>
+
+      <p><strong>Ankita Inamti</strong> — <em>ainamti@ucsd.edu</em></p>
+      <p><strong>Akshitaa Balasai</strong> — <em>dnair@ucsd.edu</em></p>
+      <p><strong>Durga Nair</strong> — <em>abalasai@ucsd.edu</em></p>
+      <p><strong>Tanisha Iyer</strong> — <em>tiyer@ucsd.edu</em></p>
+    </header>
+
+    <main>
+      <h2>Proposition: States with a reduced percentage change in abortion clinics from 2017 to 2020 saw a decline in abortion rates, proving that reduced access limits reproductive freedom</h2>
+
+      <section>
+        <h3>FOR the Proposition</h3>
+
+        <figure>
+          <img src="for.png" alt="States that lost abortion clinics showing decline in abortion rates" />
+          <figcaption>Visualization demonstrating that states with reduced abortion clinics saw a decline in abortion rates.</figcaption>
+        </figure>
+
+        <h4>Design Decisions</h4>
+
+        <p><strong>Color coding states: red to indicate states that lost abortion clinics and black for states that did not</strong><br>
+        Score: +2<br>
+        Separating states that lost abortion clinics from states that did not with a stark color difference (red vs. black) highlights the pattern that there is usually a negative percentage change in the abortion rate in the red color coded states. This is an earnest design decision because it draws the viewer's attention directly to our narrative focus and does not distort any data. We could have added gradient coloring based on the number of clinics lost, but it would have taken away from the main goal of emphasizing the contrast between states that experienced clinic closures and those that did not.</p>
+
+        <p><strong>Adding a trendline</strong><br>
+        Score: +1<br>
+        Adding a trendline helps the viewer visualize the pattern between clinic closures and abortion rates, making the relationship easier to interpret at a glance. This also supports our proposition that states losing clinics tend to see a decline in abortion rates and is an earnest design decision because we have achieved this without manipulating any data. The trendline does overlook data points that don't necessarily follow the pattern, but we ensured that all points remain visible so viewers can interpret the data independently.</p>
+
+        <p><strong>Labeling Missouri</strong><br>
+        Score: +1<br>
+        Labeling Missouri to a clear outlier that had a massive drop in abortion rates reinforces the narrative about the sheer impact of clinic closures. This design choice makes the visualization appear concrete and relatable, which helps the viewer connect the statistical pattern to real consequences. An alternative choice could have been to label both positive and negative outliers, but this would not be as persuasive since we are only focusing on states that have lost abortion clinics.</p>
+      </section>
+
+      <section>
+        <h3>AGAINST the Proposition</h3>
+
+        <figure>
+          <img src="against.png" alt="Scatter plot showing clinic closures had minimal effect on abortion rates from 2017-2020" />
+          <figcaption>States experiencing clinic closures from 2017-2020 saw minimal corresponding drops in abortion rates, suggesting women found alternative means to access care.</figcaption>
+        </figure>
+
+        <h4>Design Decisions</h4>
+
+        <p><strong>Selecting only states with available data</strong><br>
+        Score: -1.5<br>
+        Including states only with complete data, makes the visualization appear steadier, with a consistent trend in abortion rates between 2017 and 2020. This decision makes the overall change smaller than it might be, since states with missing or extreme values might prove our proposition wrong. This visualization misleads viewers by omitting variability that might challenge the narrative of stability.</p>
+
+        <p><strong>Labeling the numerical change</strong><br>
+        Score: +1.5<br>
+        Including the numerical change in abortion rates helps viewers assess the change without having to guess from the axis scale. This design choice adds to the transparency of the visualization by allowing independent verification of what the lines show. However, this addition does add some clutter, but the labels make the figure more informative overall.</p>
+
+        <p><strong>Ordering states by abortion rate rather than alphabetically</strong><br>
+        Score: +1.5<br>
+        Sorting states by abortion rate helps viewers immediately see which states have higher or lower rates, making overall trends easier to interpret. This choice highlights meaningful differences rather than presenting states in an arbitrary order. However, it can also make the pattern look smoother and more uniform than it really is, which may lead viewers to overlook the unique variations between individual states.</p>
+      </section>
+
+      <section>
+        <h2>Final Reflection</h2>
+
+        <p>This project challenged our understanding of what it means to show the truth in a visualization. Designing the first plot was relatively straightforward. The group had a clear narrative, and by emphasizing specific points through visual choices, we were able to support the proposition effectively. Reversing the argument was more difficult. It required creative thinking around framing, filtering, and ordering, and revealed how easily the same dataset can be shaped to support two opposing claims. We had to be more strategic about what to omit or highlight, and through that process, we were able to make the counter-proposition feel just as persuasive.</p>
+
+        <p>One of the most surprising takeaways was how subtle persuasive techniques could be. Simple choices like color, sort order, or labeling did not alter the data itself, but they significantly influenced how it was interpreted. These decisions prompted deeper conversations about what qualifies as ethical visualization. We began to question whether our design choices clarified the data or risked misleading the viewer. That distinction was not always obvious, and it made us more aware of how much influence a designer has over what a viewer sees, understands, and remembers.</p>
+
+        <p>As a group, we now define ethical visualization as the transparent and honest presentation of data that acknowledges uncertainty and context. Ethical analysis involves being intentional not only about what is shown, but also about what is left out or softened. Persuasive choices are acceptable when they clarify trends or narratives without distorting or omitting important context. Choices become misleading when they obscure variability, manipulate scales or filters without explanation, or exaggerate patterns in ways that suppress nuance. The boundary between acceptable and misleading is not always clear, but it often comes down to intent and interpretability. If a viewer can still see the full picture and draw their own conclusions, the design is doing its job. If not, it becomes manipulative. This assignment helped us sharpen that distinction and develop a more thoughtful approach to balancing clarity, impact, and integrity in our work.</p>
+      </section>
+    </main>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"c822b88e119346678db149ed7b7721c9","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
